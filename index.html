@@ -386,6 +386,19 @@ addEventListener('scroll',ticks,{passive:true});addEventListener('resize',ticks)
 requestAnimationFrame(()=>D.classList.add('ready'));
 }
 </script>
+<script>
+/* 3D fallback: say so instead of leaving an empty box */
+(function(){var dbg=/[?&]debug/.test(location.search);
+function fail(m,d){var n=document.getElementById('note'),st=document.getElementById('stage');if(!n||window.__k3dFail)return;window.__k3dFail=1;
+ if(st)st.classList.add('no3d');n.textContent=m+(dbg&&d?' ['+d+']':'');}
+window.__k3dErr=fail;
+var c=document.createElement('canvas'),gl=null;try{gl=c.getContext('webgl2')||c.getContext('webgl')}catch(e){}
+if(!gl){addEventListener('DOMContentLoaded',function(){fail('3D view needs WebGL. Try another browser or device.','no webgl')});return}
+addEventListener('error',function(e){if(!window.__k3d)fail('3D view could not load. Try reloading the page.',e.message)});
+addEventListener('unhandledrejection',function(e){if(!window.__k3d)fail('3D view could not load. Try reloading the page.',String(e.reason))});
+setTimeout(function(){if(!window.__k3d)fail('3D view could not load. Try reloading the page.','timeout')},12000);
+})();
+</script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -477,6 +490,7 @@ if(new URLSearchParams(location.search).has('edit')){
  stage.addEventListener('dragleave',()=>stage.classList.remove('over'));
  stage.addEventListener('drop',e=>{e.preventDefault();stage.classList.remove('over');load(e.dataTransfer.files[0])});
 }
+window.__k3d=1;
 </script>
 </body>
 </html>
